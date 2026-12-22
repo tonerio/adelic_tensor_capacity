@@ -1,0 +1,385 @@
+version: "v0.4"
+
+project:
+  name: "Adelic tensor capacity: finite comparisons and sharp residuals"
+  description: >-
+    The maximizer of an explicit root product determines the least
+    uniform coefficient for which an adjustable conjugate-window
+    expression can be bounded. Further theorems are conditional linear
+    implications between real variables, with explicit constants, of
+    the kind used in height comparisons for order-three prime products
+    and a specified pair; the arithmetic comparisons and support gaps
+    are hypotheses, not proved statements.
+  authors: [tonerio]
+  responsible_maintainers: [tonerio]
+  license: Apache-2.0
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT, math.RA, math.CO]
+  msc2020: [11D41, 11G50, 15A69]
+
+sources:
+  - key: ATG
+    title: "Arithmetic tensor geometry"
+    authors: [OpenAI]
+    type: paper
+    relationship: adapts
+    id: "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex"
+    location: "December 11, 2026 release. Sections 1, 2, 5 and 8; wire substitution and modular comparison."
+    note: "The dyadic cut, triangle and projection statements treat finite restrictions and explicit constructions. They do not assert a formula for general tensor rank."
+    author_endorsement: not-contacted
+  - key: SAC
+    title: "Simultaneous adelic comparison and arithmetic tensor geometry"
+    authors: [OpenAI]
+    type: paper
+    relationship: adapts
+    id: "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex"
+    location: "December 14, 2026 release. Introduction (matrix loss); Sections A, L and N on coefficient extraction and jets."
+    note: "The sharpened rank estimate assumes determinant, energy and product-formula inputs. The Newton test concerns one finite quotient, not algebraic-closure capacity."
+    author_endorsement: not-contacted
+  - key: ASH
+    title: "Absolute spectral height inequalities on the projective line"
+    authors: [OpenAI]
+    type: paper
+    relationship: adapts
+    id: "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/build/main.tex"
+    location: "December 14, 2026 release. Isolated layers, label lem:E1layers; Theorem A, eq:A-adjustable and eq:A7-simple. Theorem 3.3 for context."
+    note: "We formalize the isolated pivot minimum and the upper choice in the adjustable fee. The necessity of its exact uniform coefficient is an extension. No construction of a period ring, choice of brackets or unrestricted height theorem is assumed as an axiom."
+    author_endorsement: not-contacted
+  - key: BPO
+    title: "Beal’s conjecture and primes of order three"
+    authors: [OpenAI]
+    type: paper
+    relationship: adapts
+    id: "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex"
+    location: "December 14, 2026 release. Sections 2, 4, 6 and 7; lem:large, FJ, Fextra, lem:Dtwo, lem:arch, Dsum and Xrat."
+    note: "The seventh-power residue calculation and the scalar comparisons are adapted from this paper. The envelope, endpoint lemma and conditional one-bit reduction are extensions."
+    author_endorsement: not-contacted
+  - key: GRID
+    title: "Finite grid extensions for quotient observations"
+    authors: [tonerio]
+    type: other
+    location: "Bounds.md, Section 6; Capacity/Cells.lean, Capacity/Calibration.lean and Solution.lean"
+    relationship: other
+    note: >-
+      These calibration statements are separate applications of finite
+      precision and half-open cells. The two endpoint regimes adapt earlier
+      unpublished calculations; the fixed-denominator theorem includes
+      all the intermediate grids. These results are not attributed to
+      the authors of the preprints. No priority claim is made.
+    license: Apache-2.0
+    author_endorsement: participated
+  - title: "Mathlib"
+    authors: ["The mathlib Community"]
+    type: other
+    relationship: background
+    id: "https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+    location: "Determinants, polynomial derivatives, finite products, real arithmetic and residue rings"
+    license: Apache-2.0
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/385.md"
+    relationship: independent
+    note: >-
+      Upstream Lean development accompanying the same family of preprints; its
+      scope is described there. None of its modules is imported, and no global
+      Diophantine statement is stated or proved in this submission.
+
+status:
+  scope: >-
+    The seven selected statements have proofs in Solution.lean. The other
+    20 theorems of that file, on rank factors, integral cuts, Newton
+    differences, quotients and calibration, are supporting declarations
+    covered by the same axiom audit. The counts refer to the proof
+    development. Only the Comparator specifications in Challenge.lean
+    have placeholders, one per selected statement.
+    No definition has a hole. The volume estimates, local height inputs
+    and geometric necessity of the cut constraints are not proved here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Capacity.sharpArch
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      extends: [BPO]
+    - declaration: Capacity.root_product
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      extends: [BPO]
+    - declaration: Capacity.fee_iff
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      extends: [ASH]
+    - declaration: Capacity.shared_optimizer
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      extends: [ASH, BPO]
+    - declaration: Capacity.orderThreeBound
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      extends: [BPO]
+    - declaration: Capacity.refinedOrderBound
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      extends: [BPO]
+    - declaration: Capacity.refinedPairBound
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      extends: [BPO]
+
+alignment:
+  result_origin: source-based
+  declarations:
+    Capacity.sharpArch:
+      extends: [BPO]
+      note: "Section 7, lem:arch. Cross-multiplied bound with equality and a strict rational cutoff."
+    Capacity.root_product:
+      extends: [BPO]
+      note: "The actual ratio on the closed parameter interval; its unique maximizer is root17."
+    Capacity.fee_iff:
+      extends: [ASH]
+      note: "Theorem A, eq:A-adjustable and eq:A7-simple. Both sufficiency and necessity for the adjustable upper expression."
+    Capacity.shared_optimizer:
+      extends: [ASH, BPO]
+      note: "Characterize the uniform spectral coefficient using any maximizer of the nonmaximal root product."
+    Capacity.orderThreeBound:
+      extends: [BPO]
+      note: "Section 7, Dsum and Xrat. One-bit improvement under the displayed normalized comparisons and disjoint-support gaps."
+    Capacity.refinedOrderBound:
+      extends: [BPO]
+      note: "Sections 5 and 7. Conditional total-product reduction with the larger order-three gain 0.10009736."
+    Capacity.refinedPairBound:
+      extends: [BPO]
+      note: "Section 7, specified pair, with explicit D and X alternatives at the refined rate."
+  supporting_declarations:
+    Capacity.rank_core:
+      extends: [SAC]
+      axioms: [propext, Classical.choice, Quot.sound]
+      note: "Opening matrix example, lines 93–103. Arbitrary positive rank over an ordered field, assuming the determinant and energy comparisons."
+    Capacity.rank_sharp:
+      extends: [SAC]
+      axioms: [propext, Classical.choice, Quot.sound]
+      note: "Equality for constant squared lengths and equality in both budget assumptions."
+    Capacity.smith_loss:
+      extends: [SAC]
+      axioms: [propext, Classical.choice, Quot.sound]
+      note: "Product-form rank correction for a finite set of places and an explicit monotone scaling map satisfying the indicated power law."
+    Capacity.dyadicCapacity:
+      extends: [ATG, SAC]
+      axioms: [propext, Classical.choice, Quot.sound]
+      note: "Nonzero dyadic determinant combined with the rank-corrected energy bound."
+    Capacity.width_min:
+      extends: [ATG]
+      axioms: [propext, Classical.choice, Quot.sound]
+      note: "Minimization of the finite three-wire cut expression over integer parameters, including an attaining parameter."
+    Capacity.layer_count:
+      extends: [ATG]
+      axioms: [propext, Classical.choice, Quot.sound]
+      note: "Counting the central layer of a positive rectangular box with sorted side lengths."
+    Capacity.deletion_bound:
+      extends: [ATG]
+      axioms: [propext, Classical.choice, Quot.sound]
+      note: "Consequence of the family of integral cut constraints, without assuming a bound on the size of the divisible error."
+    Capacity.triangle_cost:
+      extends: [ATG]
+      axioms: [propext, Classical.choice, Quot.sound]
+      note: "Exact least deletion cost in the integral cut model, with a subset of the central layer of the required cardinality."
+    Capacity.triangle_route:
+      extends: [ATG]
+      axioms: [propext, Classical.choice, Quot.sound]
+      note: "Three incident labels: zero exponent on the diagonal, at least the specified precision otherwise."
+    Capacity.staircase_rank_one:
+      extends: [ATG]
+      axioms: [propext, Classical.choice, Quot.sound]
+      note: "An explicit rank-one factorization with a nonzero entry, over integers."
+    Capacity.stair_split:
+      extends: [ATG]
+      axioms: [propext, Classical.choice, Quot.sound]
+      note: "Entrywise separation of scaled diagonal, divisible correction and upper-triangular residual."
+    Capacity.staircase_frobenius:
+      extends: [ATG]
+      axioms: [propext, Classical.choice, Quot.sound]
+      note: "Strict squared Frobenius estimate after clearing the common denominator."
+    Capacity.newton_variation:
+      extends: [SAC]
+      axioms: [propext, Classical.choice, Quot.sound]
+      note: "Fixed residue-ring comparison at arbitrary precision and degree, retaining every factorial factor."
+    Capacity.newton_holonomy:
+      extends: [ATG, SAC]
+      axioms: [propext, Classical.choice, Quot.sound]
+      note: "Projected commutation and nonzero residuals for all gauges via the full falling-factorial test, including the constant term."
+    Capacity.quotientHolonomy:
+      extends: [ATG]
+      axioms: [propext]
+      note: "Abstract extension of the distinction between a finite-precision reading and a lift. The fibre criterion is not attributed to the paper."
+    Capacity.interior_cap:
+      extends: [ATG]
+      axioms: [propext]
+      note: "Monotone idempotent lower projections and compatible observations, with exact cap loss."
+    Capacity.floorClamp:
+      extends: [ATG]
+      axioms: [propext, Quot.sound]
+      note: "Exact quotient and ordered discrepancy for the projection to multiples followed by a cap."
+    Capacity.helly_exact:
+      extends: [GRID]
+      axioms: [propext, Classical.choice, Quot.sound]
+      note: "Three half-open cells, unrestricted real inputs and signed intercept. The strict inequality is both necessary and sufficient."
+    Capacity.calibration_grid:
+      extends: [GRID]
+      axioms: [propext, Classical.choice, Quot.sound]
+      note: "Optimal box radius for every fixed positive denominator, with nonnegative latent inputs and intercept and slope at least one."
+    Capacity.calibration_gap:
+      extends: [GRID]
+      axioms: [propext, Classical.choice, Quot.sound]
+      note: "At denominator one the radius is 2M−2; allowing a common positive denominator reduces it to one."
+    Capacity.Fits: {extends: [GRID], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.adjacent: {extends: [GRID], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.adjustable: {adapts: [ASH], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.affine: {adapts: [ATG], axioms: []}
+    Capacity.aggregate_rank: {extends: [SAC], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.angular_bound: {extends: [ASH], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.arch_gap: {extends: [BPO, ASH], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.arch_rational: {extends: [BPO, ASH], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.atom: {extends: [BPO], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.bit: {adapts: [ATG], axioms: []}
+    Capacity.calibrated: {extends: [GRID], axioms: []}
+    Capacity.cap_absorb: {extends: [ATG], axioms: [propext]}
+    Capacity.ceilCell: {extends: [GRID], axioms: []}
+    Capacity.charge_elimination: {extends: [BPO], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.clamp_div: {extends: [ATG], axioms: [propext]}
+    Capacity.clamp_gap: {extends: [ATG], axioms: [propext]}
+    Capacity.clamp_iff: {extends: [ATG], axioms: [propext, Quot.sound]}
+    Capacity.coefficient: {adapts: [ASH], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.coefficient_pos: {extends: [ASH], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.comparisons: {extends: [BPO], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.contraction_origin: {adapts: [ATG], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.corner_count: {extends: [ATG], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.creation: {extends: [ATG], axioms: [propext, Quot.sound]}
+    Capacity.creation_defect: {extends: [ATG], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.creation_not_additive: {extends: [ATG], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.creation_not_hom: {extends: [ATG], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.creation_section: {extends: [ATG], axioms: [propext, Quot.sound]}
+    Capacity.creation_tower: {extends: [ATG], axioms: [propext, Quot.sound]}
+    Capacity.critical_root: {extends: [ASH], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.cross_bound: {extends: [GRID], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.cube_factor: {adapts: [BPO], axioms: [propext, Quot.sound]}
+    Capacity.cubic_prime: {adapts: [BPO], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.cut: {extends: [ATG], axioms: []}
+    Capacity.deep: {extends: [SAC], axioms: [propext, Quot.sound]}
+    Capacity.deep_step: {extends: [SAC], axioms: [propext, Quot.sound]}
+    Capacity.deep_values: {extends: [SAC], axioms: [propext, Quot.sound]}
+    Capacity.delta: {extends: [SAC], axioms: []}
+    Capacity.delta_newton: {extends: [SAC], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.den: {adapts: [BPO, ASH], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.den_pos: {extends: [BPO], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.diffCoeffs: {extends: [SAC], axioms: []}
+    Capacity.exp_secant: {adapts: [ASH], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.factorial_step: {extends: [SAC], axioms: [propext]}
+    Capacity.falling: {extends: [SAC], axioms: []}
+    Capacity.falling_step: {extends: [SAC], axioms: [propext, Quot.sound]}
+    Capacity.falling_succ: {extends: [SAC], axioms: []}
+    Capacity.falling_zero: {extends: [SAC], axioms: []}
+    Capacity.fee_gap: {extends: [ASH], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.fee_lower: {extends: [ASH], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.fee_obstruction: {extends: [ASH], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.fee_upper: {adapts: [ASH], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.gauge_difference: {extends: [ATG], axioms: [propext]}
+    Capacity.grid_barrier: {extends: [ATG], axioms: [propext, Quot.sound]}
+    Capacity.grid_necessary: {extends: [GRID], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.grid_sufficient: {extends: [GRID], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.harmonic_bound: {extends: [SAC], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.helly_radius: {extends: [GRID], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.invisibleClamp: {extends: [ATG], axioms: [propext, Quot.sound]}
+    Capacity.joint: {adapts: [BPO, ASH], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.local_rank: {extends: [SAC], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.long_fourth: {extends: [BPO, ASH], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.maximizer_root: {extends: [BPO], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.mean_product: {extends: [SAC], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.middle: {extends: [ATG], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.minimize_pair: {extends: [BPO, ASH], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.mode_split: {extends: [ATG], axioms: [propext, Quot.sound]}
+    Capacity.newton: {extends: [SAC], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.newton_all: {extends: [SAC], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.newton_extract: {extends: [SAC], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.num: {adapts: [BPO, ASH], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.oneFee: {adapts: [ASH], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.one_fee_bounds: {extends: [ASH], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.one_fee_upper: {adapts: [ASH], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.origin: {extends: [SAC], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.pairCost: {extends: [BPO, ASH], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.pairedEnvelope: {extends: [BPO], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.path_separation: {extends: [ATG], axioms: [propext]}
+    Capacity.power_switch: {extends: [BPO], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.ramified_norm: {adapts: [BPO], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.refinedComparisons: {extends: [BPO], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.root17: {extends: [ASH], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.route_square: {extends: [ATG], axioms: [propext, Quot.sound]}
+    Capacity.separated: {extends: [ATG], axioms: [propext, Quot.sound]}
+    Capacity.seventhTrace: {adapts: [BPO], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.shared_minor: {extends: [ATG], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.short_triple: {extends: [BPO, ASH], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.sliceObstruction: {extends: [ATG], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.snap: {extends: [ATG], axioms: []}
+    Capacity.snap_div: {extends: [ATG], axioms: [propext]}
+    Capacity.stairError: {extends: [ATG], axioms: [propext, Quot.sound]}
+    Capacity.stairScale: {extends: [ATG], axioms: [propext]}
+    Capacity.stair_diagonal: {extends: [ATG], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.stair_lower: {extends: [ATG], axioms: [propext, Quot.sound]}
+    Capacity.stair_upper: {extends: [ATG], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.stairs: {extends: [ATG], axioms: [propext, Quot.sound]}
+    Capacity.sublist_floor: {extends: [ASH], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.tangent_pow: {extends: [SAC], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.twoLayers: {adapts: [ASH], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.two_cut: {extends: [ATG], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.two_empty: {extends: [BPO], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.weighted_reciprocal: {extends: [SAC], axioms: [propext, Classical.choice, Quot.sound]}
+    Capacity.width: {extends: [ATG], axioms: [propext]}
+    Capacity.wire_delta: {adapts: [ATG], axioms: [propext, Classical.choice, Quot.sound]}
+
+fidelity:
+  divergences: >-
+    Optimality is for the adjustable expression, not for the cost of
+    a measurement. The root product is optimized over a real interval.
+    Numerical enclosures from external interval calculations are not
+    proof premises. The arithmetic applications require the stated
+    comparison inequalities and support gaps. The triangle cost is
+    minimized over the displayed cut inequalities; no general tensor
+    subrank formula or projective dimension theorem is asserted.
+    Fixed quotient tests do not compute algebraic-closure capacities.
+
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT", "Anthropic Claude"]
+      tool_setup: >-
+        Lean 4 and Mathlib with lake, leanchecker, and Comparator, plus Python rational-interval scripts for the decimal enclosures in Bounds.md.
+  notes: >-
+    Developed under the author's direction using AI-assisted proof search, Lean 4
+    formalization, and documentation workflows, with every theorem and certificate
+    checked independently by the Lean 4 kernel, leanchecker, and Comparator.
+
+review:
+  status: self-assessed
+  notes: >-
+    Verified mechanically via lake build (-DwarningAsError=true), axiom audit,
+    leanchecker, and multi-kernel Comparator alongside author inspection of the
+    specification in Challenge.lean; not externally peer-reviewed. External preprints cited as hypotheses are not independently re-proved here.

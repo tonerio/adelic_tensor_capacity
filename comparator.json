@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Capacity.sharpArch",
+    "Capacity.root_product",
+    "Capacity.fee_iff",
+    "Capacity.shared_optimizer",
+    "Capacity.orderThreeBound",
+    "Capacity.refinedOrderBound",
+    "Capacity.refinedPairBound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
